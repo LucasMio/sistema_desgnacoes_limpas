@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Designações - Áudio/Vídeo</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Estilos para o botão voltar */
+        .back-button {
+            display: inline-block;
+            margin-bottom: 20px;
+            background-color: var(--back-button-bg);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+        }
+        .back-button:hover {
+            background-color: var(--back-button-hover-bg);
+        }
+        /* Estilos para o tema switcher */
+        .theme-switcher {
+            text-align: right;
+            margin-bottom: 15px;
+        }
+        .theme-switcher button {
+            background-color: #007bff;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+        }
+        .theme-switcher button:hover {
+            background-color: #0056b3;
+        }
+
+        /* Estilos para os campos de configuração de função */
+        .function-config-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            gap: 10px;
+        }
+        .function-config-item label {
+            flex-basis: 150px; /* Largura fixa para o label da função */
+            text-align: right;
+            margin-bottom: 0; /* Remove margem inferior padrão de label */
+        }
+        .function-config-item input[type="number"] {
+            width: 60px; /* Largura menor para o campo numérico */
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-button">← Voltar ao Início</a>
+
+        <div class="theme-switcher">
+            <button id="theme-toggle">Alternar Tema</button>
+        </div>
+
+        <h1>Sistema de Designações de Áudio e Vídeo</h1>
+        <p>Gerencie as designações para o grupo de Áudio e Vídeo.</p>
+
+        <section class="card">
+            <h2>Configuração de Designações</h2>
+            <div class="form-group">
+                <label for="start-date">Mês/Ano Início:</label>
+                <input type="month" id="start-date" value="2025-06">
+            </div>
+            
+            <div id="function-people-configs" class="form-group">
+                <p style="font-weight: bold; margin-bottom: 5px;">Pessoas por Função Específica:</p>
+                </div>
+
+            <div class="form-group">
+                <label for="day-one">Dia da Semana 1:</label>
+                <select id="day-one" required>
+                    <option value="1">Domingo</option>
+                    <option value="2" selected>Segunda-feira</option>
+                    <option value="3">Terça-feira</option>
+                    <option value="4">Quarta-feira</option>
+                    <option value="5">Quinta-feira</option>
+                    <option value="6">Sexta-feira</option>
+                    <option value="0">Sábado</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="day-two">Dia da Semana 2:</label>
+                <select id="day-two" required>
+                    <option value="1">Domingo</option>
+                    <option value="2">Segunda-feira</option>
+                    <option value="3">Terça-feira</option>
+                    <option value="4" selected>Quarta-feira</option>
+                    <option value="5">Quinta-feira</option>
+                    <option value="6">Sexta-feira</option>
+                    <option value="0">Sábado</option>
+                </select>
+            </div>
+            <button id="generate-schedule">Gerar Tabela</button>
+        </section>
+
+        <section class="card">
+            <h2>Personalização da Tabela</h2>
+            <div class="color-picker">
+                <label for="header-color">Cor do Cabeçalho:</label>
+                <input type="color" id="header-color" value="#4CAF50">
+            </div>
+            <div class="color-picker">
+                <label for="row-color">Cor da Linha Par:</label>
+                <input type="color" id="row-color" value="#f2f2f2">
+            </div>
+            <button id="print-table">Imprimir Tabela</button>
+        </section>
+
+        <section class="card">
+            <h2>Tabela de Designações</h2>
+            <div class="table-container">
+                <table id="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Designado(s)</th>
+                            <th>Função</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

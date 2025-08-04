@@ -1,0 +1,305 @@
+:root {
+    /* Cores do Tema Claro (Padrão) */
+    --background-color: #eef2f5;
+    --container-bg-color: #fff;
+    --card-bg-color: #f9f9f9;
+    --text-color: #333;
+    --primary-color: #4CAF50;
+    --secondary-color: #f2f2f2;
+    --border-color: #ddd;
+    --header-bg-color: var(--primary-color);
+    --row-even-bg-color: var(--secondary-color);
+    --row-odd-bg-color: #fff;
+    --back-button-bg: #6c757d;
+    --back-button-hover-bg: #5a6268;
+    --inactive-person-bg: #eee; /* Cor de fundo para pessoa inativa no tema claro */
+}
+
+/* Cores do Tema Escuro */
+body.dark-theme {
+    --background-color: #2c2c2c;
+    --container-bg-color: #3a3a3a;
+    --card-bg-color: #4a4a4a;
+    --text-color: #f2f2f2;
+    --primary-color: #66bb6a;
+    --secondary-color: #444444;
+    --border-color: #555;
+    --header-bg-color: #558b2f;
+    --row-even-bg-color: var(--secondary-color);
+    --row-odd-bg-color: #3a3a3a;
+    --back-button-bg: #5a6268;
+    --back-button-hover-bg: #6c757d;
+    --inactive-person-bg: #5a5a5a; /* Cor de fundo para pessoa inativa no tema escuro */
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 20px;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 20px auto;
+    background: var(--container-bg-color);
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: background 0.3s ease;
+}
+
+h1, h2, h3 {
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.card {
+    background-color: var(--card-bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 25px;
+    margin-bottom: 25px;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.form-group input[type="text"],
+.form-group input[type="month"],
+.form-group input[type="number"],
+.form-group select {
+    width: calc(100% - 20px);
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 16px;
+    background-color: var(--container-bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+button {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+body.dark-theme button:hover {
+    background-color: #7cb342;
+}
+
+#person-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+#person-list li { /* Estilo base de lista de pessoas */
+    background-color: var(--container-bg-color);
+    border: 1px solid var(--border-color);
+    padding: 10px 15px;
+    margin-bottom: 8px;
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+#person-list li.inactive { /* Estilo para pessoas inativas */
+    opacity: 0.6;
+    background-color: var(--inactive-person-bg);
+}
+
+#person-list li span {
+    flex-grow: 1;
+    margin-right: 10px;
+}
+#person-list li button { /* Estilo para os botões dentro do li da lista de pessoas */
+    margin-left: 5px;
+    padding: 5px 10px;
+    font-size: 13px;
+}
+#person-list li .toggle-active-button { /* Botão Ativar/Desativar */
+    background-color: #28a745; /* Verde para Ativar */
+}
+#person-list li.inactive .toggle-active-button { /* Botão Ativar/Desativar quando inativo */
+    background-color: #dc3545; /* Vermelho para Desativar */
+}
+
+
+.table-container {
+    overflow-x: auto;
+}
+
+#schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+#schedule-table th, #schedule-table td {
+    border: 1px solid var(--border-color);
+    padding: 12px 15px;
+    text-align: left;
+    transition: border-color 0.3s ease;
+}
+
+#schedule-table th {
+    background-color: var(--header-bg-color);
+    color: white;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+#schedule-table tbody tr:nth-child(even) {
+    background-color: var(--row-even-bg-color);
+    transition: background-color 0.3s ease;
+}
+
+#schedule-table tbody tr:nth-child(odd) {
+    background-color: var(--row-odd-bg-color);
+    transition: background-color 0.3s ease;
+}
+
+.color-picker {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.color-picker label {
+    margin-right: 10px;
+    font-weight: bold;
+}
+
+.color-picker input[type="color"] {
+    -webkit-appearance: none;
+    border: none;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    background: transparent;
+}
+
+.color-picker input[type="color"]::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+.color-picker input[type="color"]::-webkit-color-swatch {
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+}
+
+/* Estilo para o botão de voltar */
+.back-button {
+    display: inline-block;
+    margin-bottom: 20px;
+    background-color: var(--back-button-bg);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+.back-button:hover {
+    background-color: var(--back-button-hover-bg);
+}
+
+/* Estilos do tema switcher */
+.theme-switcher {
+    text-align: right;
+    margin-bottom: 15px;
+}
+.theme-switcher button {
+    background-color: #007bff;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+.theme-switcher button:hover {
+    background-color: #0056b3;
+}
+
+
+/* Estilos para Impressão */
+@media print {
+    body {
+        background-color: #fff;
+        padding: 0;
+        margin: 0;
+        color: #000;
+    }
+    .container {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        margin: 0;
+    }
+    .card {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        margin-bottom: 15px;
+        background-color: #fff;
+    }
+    h1, h2, h3 {
+        color: #000;
+        text-align: left;
+        margin-bottom: 10px;
+    }
+    section:not(:last-of-type) {
+        display: none;
+    }
+    #schedule-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    #schedule-table th, #schedule-table td {
+        border: 1px solid #000;
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+    #schedule-table th {
+        background-color: #eee !important;
+        -webkit-print-color-adjust: exact;
+        color: #000 !important;
+    }
+    #schedule-table tbody tr:nth-child(even) {
+        background-color: #f8f8f8 !important;
+        -webkit-print-color-adjust: exact;
+    }
+    #schedule-table tbody tr:nth-child(odd) {
+        background-color: #fff !important;
+        -webkit-print-color-adjust: exact;
+    }
+}

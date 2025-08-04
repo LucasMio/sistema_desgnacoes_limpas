@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Designações - Gerenciar Pessoas</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Estilos para o botão voltar */
+        .back-button {
+            display: inline-block;
+            margin-bottom: 20px;
+            background-color: var(--back-button-bg);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+        }
+        .back-button:hover {
+            background-color: var(--back-button-hover-bg);
+        }
+        /* Estilos para o tema switcher */
+        .theme-switcher {
+            text-align: right;
+            margin-bottom: 15px;
+        }
+        .theme-switcher button {
+            background-color: #007bff;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+        }
+        .theme-switcher button:hover {
+            background-color: #0056b3;
+        }
+
+        /* Estilos específicos para a lista de pessoas */
+        #person-list li {
+            display: flex;
+            flex-wrap: wrap; /* Permite que os itens quebrem linha */
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 15px;
+            margin-bottom: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            background-color: var(--container-bg-color);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+        #person-list li.inactive {
+            opacity: 0.6;
+            background-color: var(--inactive-person-bg);
+        }
+        #person-list li .person-info {
+            flex-basis: 100%; /* Ocupa a largura total para nome/ID/classe */
+            margin-bottom: 10px; /* Espaçamento abaixo do nome */
+        }
+        #person-list li .permissions-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            flex-grow: 1; /* Ocupa o espaço restante */
+            margin-right: 10px;
+        }
+        #person-list li .permissions-controls label {
+            display: flex;
+            align-items: center;
+            font-size: 13px;
+            font-weight: normal;
+        }
+        #person-list li .permissions-controls input[type="checkbox"] {
+            width: auto; /* Para não ocupar 100% */
+            margin-right: 5px;
+        }
+        #person-list li .action-buttons {
+            display: flex;
+            gap: 5px;
+        }
+        #person-list li button {
+            padding: 5px 10px;
+            font-size: 13px;
+        }
+        #person-list li .toggle-active-button {
+            background-color: #28a745; /* Verde para Ativo */
+        }
+        #person-list li.inactive .toggle-active-button {
+            background-color: #dc3545; /* Vermelho para Inativo */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="index.html" class="back-button">← Voltar ao Início</a>
+
+        <div class="theme-switcher">
+            <button id="theme-toggle">Alternar Tema</button>
+        </div>
+
+        <h1>Gerenciar Pessoas Cadastradas</h1>
+        <p>Adicione, remova e configure a disponibilidade dos membros para designações.</p>
+
+        <section class="card">
+            <h2>Cadastro de Nova Pessoa</h2>
+            <form id="person-form">
+                <div class="form-group">
+                    <label for="person-name">Nome:</label>
+                    <input type="text" id="person-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="person-class">Classe:</label>
+                    <select id="person-class" required>
+                        </select>
+                </div>
+                <div class="form-group">
+                    <label>Permissões Padrão (ao cadastrar):</label>
+                    <div>
+                        <label><input type="checkbox" id="perm-audio-video" checked> Áudio e Vídeo</label>
+                        <label><input type="checkbox" id="perm-mecanicas" checked> Mecânicas</label>
+                        <label><input type="checkbox" id="perm-partes" checked> Partes</label>
+                    </div>
+                </div>
+                <button type="submit">Cadastrar Pessoa</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Pessoas Cadastradas</h2>
+            <ul id="person-list">
+                </ul>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

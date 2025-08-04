@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Designações da Igreja - Início</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Estilos específicos para o menu principal */
+        .main-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+            margin-top: 50px;
+        }
+        .main-menu a {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            width: 80%;
+            max-width: 300px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .main-menu a:hover {
+            background-color: #45a049;
+            transform: translateY(-2px);
+        }
+        /* Estilos para o tema switcher no index.html */
+        .theme-switcher {
+            text-align: right;
+            margin-bottom: 15px;
+        }
+        .theme-switcher button {
+            background-color: #007bff;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+        }
+        .theme-switcher button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="theme-switcher">
+            <button id="theme-toggle">Alternar Tema</button>
+        </div>
+        
+        <h1>Bem-vindo ao Sistema de Designações da Igreja</h1>
+        <p>Selecione o que deseja gerenciar:</p>
+
+        <div class="main-menu">
+            <a href="gerenciar-pessoas.html">Gerenciar Pessoas</a>
+            <a href="audio-video.html">Designações de Áudio e Vídeo</a>
+            <a href="designacoes-mecanicas.html">Designações Mecânicas</a>
+            <a href="designacoes-partes.html">Designações de Partes</a>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
